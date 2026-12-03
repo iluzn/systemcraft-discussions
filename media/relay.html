@@ -1,0 +1,7 @@
+<!doctype html><meta charset="utf-8"><title>relay</title><script>
+const base='https://raw.githubusercontent.com/iluzn/systemcraft-discussions/media/media/';
+window.addEventListener('message',async e=>{const s=e.data&&e.data.__get;if(!s)return;
+try{const r=await fetch(base+s+'.mp4');const b=await r.blob();e.source.postMessage({__vid:1,slug:s,file:new File([b],s+'.mp4',{type:'video/mp4'})},'*')}
+catch(err){e.source.postMessage({__vid:1,slug:s,err:String(err)},'*')}});
+parent.postMessage({__relay:'ready'},'*');
+</script>
